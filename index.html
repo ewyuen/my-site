@@ -22,13 +22,11 @@ header.hero{background:var(--card);border-bottom:1px solid var(--rule)}
 .hero h1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0;letter-spacing:-.02em}
 .hero .role{margin:8px 0 18px;font-size:18px;font-weight:600;color:var(--accent);letter-spacing:.01em}
 .hero .bio{max-width:720px;margin:0 0 24px;color:var(--soft);font-size:17px}
-.hero-top{display:flex;gap:40px;align-items:center;justify-content:space-between}
-.hero-text{flex:1 1 auto;min-width:0}
-.badge{flex:0 0 190px;text-align:center;text-decoration:none;color:var(--soft);font-size:13px;line-height:1.35}
-.badge img{width:150px;height:auto;display:block;margin:0 auto 10px}
-.badge strong{display:block;color:var(--ink);font-size:14px}
-.badge:hover strong{color:var(--accent)}
-@media (max-width:720px){.hero-top{flex-direction:column;align-items:flex-start;gap:20px}.badge{order:-1;flex-basis:auto;display:flex;align-items:center;gap:14px;text-align:left}.badge img{width:96px;margin:0}}
+.name-row{display:flex;align-items:center;gap:16px}
+.badge{flex:0 0 auto;line-height:0}
+.badge img{width:64px;height:auto;display:block;transition:transform .15s}
+.badge:hover img{transform:scale(1.06)}
+@media (max-width:560px){.badge img{width:52px}}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-block;padding:8px 16px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);font-weight:500;font-size:15px;background:var(--bg)}
 .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
@@ -64,9 +62,8 @@ footer{padding:40px 0 56px;color:var(--soft);font-size:14px}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap hero-top">
-<div class="hero-text">
-<h1>Edward Yuen</h1>
+<header class="hero"><div class="wrap">
+<div class="name-row"><h1>Edward Yuen</h1><a class="badge" href="https://www.credly.com/badges/edf1f681-aa58-482b-806d-db4f2ae8ad82" target="_blank" rel="noopener" title="AWS Certified Solutions Architect – Associate (verify on Credly)"><img src="aws-saa-badge.png" alt="AWS Certified Solutions Architect – Associate badge" width="64" height="73"></a></div>
 <p class="role">Tech-Lead / Architect / AI-Practitioner</p>
 <p class="bio">An experienced tech lead and software architect with 20+ years in enterprise software and medical instrumentation, now applying AI in practice. This page covers my AI engineering work since early 2025: LLM, RAG and AI agent systems, built with deep expertise in Spec-Driven Development (SDD) that drives AI coding agents from legacy modernization to new builds.</p>
 <div class="links">
@@ -74,8 +71,6 @@ footer{padding:40px 0 56px;color:var(--soft);font-size:14px}
 <a class="btn" href="https://github.com/ewyuen">GitHub</a>
 <a class="btn" href="https://medium.com/@ewyuen1999">Medium</a>
 </div>
-</div>
-<a class="badge" href="https://www.credly.com/badges/edf1f681-aa58-482b-806d-db4f2ae8ad82" target="_blank" rel="noopener"><img src="aws-saa-badge.png" alt="AWS Certified Solutions Architect – Associate badge" width="150" height="171"><span><strong>AWS Certified Solutions Architect – Associate</strong>Verify on Credly</span></a>
 </div></header>
 
 <nav class="toc" aria-label="Sections"><div class="wrap">
