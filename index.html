@@ -4,79 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edward Yuen, Tech-Lead / Architect / AI-Practitioner</title>
+<meta name="description" content="Edward Yuen: tech lead and software architect applying AI in practice. LLM, RAG and AI agent systems built with Spec-Driven Development.">
 <style>
-/* VOICE  a one-page resume: plain, factual, nothing to decorate
-   IDEA   a simple list of works with links, the way a resume reads
-   PICTURE none: the list itself is the page
-   COLOUR black text on white (light grey on near black in dark mode), links underlined
-   TYPE   system sans for everything, bold only for item names
-   LAYOUT one narrow column: name and links, then Projects, Classes, Certifications, Writing */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#e8e8e8);--soft:light-dark(#555555,#a8a8a8);--rule:light-dark(#dddddd,#333333)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f9,#0e1116);--card:light-dark(#ffffff,#161b22);--ink:light-dark(#14171c,#e6e8eb);
+--soft:light-dark(#5b6470,#9aa4b0);--rule:light-dark(#e3e6ea,#262c35);--accent:light-dark(#1f5fbf,#6ea8ff);
+--chip:light-dark(#eef3fb,#1b2533);--chipink:light-dark(#234a86,#a9c8f5)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 56px}
-h1{font-size:28px;margin:0 0 4px}
-h2{font-size:18px;margin:32px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
-p{margin:0 0 8px}
-.sub{color:var(--soft)}
-ul{margin:0;padding-left:20px}
-li{margin:6px 0}
-a{color:inherit}
-a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.when{color:var(--soft)}
-.todo{color:var(--soft);font-style:italic}
-footer{margin-top:40px;color:var(--soft);font-size:14px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header.hero{background:var(--card);border-bottom:1px solid var(--rule)}
+.hero .wrap{padding-top:56px;padding-bottom:40px}
+.hero h1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0;letter-spacing:-.02em}
+.hero .role{margin:8px 0 18px;font-size:18px;font-weight:600;color:var(--accent);letter-spacing:.01em}
+.hero .bio{max-width:720px;margin:0 0 24px;color:var(--soft);font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:8px 16px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);font-weight:500;font-size:15px;background:var(--bg)}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.toc .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font-size:14px;font-weight:600;white-space:nowrap}
+nav.toc a{color:var(--soft)}nav.toc a:hover{color:var(--accent);text-decoration:none}
+section{padding:44px 0 8px;scroll-margin-top:48px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--soft);margin:0 0 18px}
+h3{font-size:19px;margin:0;line-height:1.3}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px 24px;margin-bottom:16px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.date{color:var(--soft);font-size:14px;white-space:nowrap}
+.card p{margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.chips li{background:var(--chip);color:var(--chipink);font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px}
+.private{display:inline-block;font-size:12px;font-weight:600;color:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+.actions{display:flex;flex-wrap:wrap;gap:16px;font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.group h3{font-size:15px;margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+.list li:first-child{border-top:0;padding-top:0}
+.list .name{font-weight:500}
+.list .name a{font-size:14px;font-weight:600;display:block}
+.list .date{padding-top:1px}
+.muted{color:var(--soft);font-size:14px}
+footer{padding:40px 0 56px;color:var(--soft);font-size:14px}
+@media (max-width:560px){.card{padding:18px}.list li{flex-direction:column;gap:2px}}
 </style>
 </head>
 <body>
-<main>
+<header class="hero"><div class="wrap">
 <h1>Edward Yuen</h1>
-<p class="sub">Tech-Lead / Architect / AI-Practitioner. An experienced tech lead and software architect with 20+ years in enterprise software and medical instrumentation, now applying AI in practice. This page covers my AI engineering work since early 2025: LLM, RAG and AI agent systems, built with deep expertise in Spec-Driven Development (SDD) that drives AI coding agents from legacy modernization to new builds.</p>
-<p><a href="https://www.linkedin.com/in/edwardyuen">LinkedIn</a> · <a href="https://github.com/ewyuen">GitHub</a> · <a href="https://medium.com/@ewyuen1999">Medium</a></p>
+<p class="role">Tech-Lead / Architect / AI-Practitioner</p>
+<p class="bio">An experienced tech lead and software architect with 20+ years in enterprise software and medical instrumentation, now applying AI in practice. This page covers my AI engineering work since early 2025: LLM, RAG and AI agent systems, built with deep expertise in Spec-Driven Development (SDD) that drives AI coding agents from legacy modernization to new builds.</p>
+<div class="links">
+<a class="btn" href="https://www.linkedin.com/in/edwardyuen">LinkedIn</a>
+<a class="btn" href="https://github.com/ewyuen">GitHub</a>
+<a class="btn" href="https://medium.com/@ewyuen1999">Medium</a>
+</div>
+</div></header>
 
+<nav class="toc" aria-label="Sections"><div class="wrap">
+<a href="#projects">Projects</a><a href="#classes">Classes</a><a href="#writing">Writing</a><a href="#certifications">Certifications</a><a href="#education">Education</a>
+</div></nav>
+
+<main class="wrap">
+<section id="projects">
 <h2>Projects</h2>
-<ul>
-<li><b>CareerLens</b>: a governed AI agent for the AWS Builder Center hackathon "Agents, your rules", built on Amazon Bedrock AgentCore with Amazon Nova 2 Lite, an AgentCore Gateway, AWS Lambda and Amazon S3. A Bedrock Guardrail (prompt-attack filter, PII anonymization, denied topics), least-privilege IAM, one allowed tool and a confirmation step for large lookups keep it within its rules <span class="when">(Dec 2026)</span>. <a href="https://github.com/ewyuen/careerlens">Code</a></li>
-<li><b>Plateful</b>: a restaurant marketplace for the PayPal AI Hackathon, built spec-driven with Claude Code, where each feature was written as a spec before it was coded. An assistant on the Anthropic API recommends dishes from the real menu, checked on the server, and checkout runs on the PayPal Orders API. Built with Django REST Framework, PostgreSQL, React, TypeScript and Vite, run with Docker Compose and Kubernetes, and covered by about 1,400 pytest and Vitest tests. Later work, in a private repo with the specs kept in a separate private specs repo, deployed it to AWS EKS with receipt emails through SNS, SQS, a .NET Lambda and SES <span class="when">(Nov 2026)</span>. <a href="https://github.com/ewyuen/plateful-demo">Code</a> · <a href="https://www.youtube.com/watch?v=t6ZOOVI3As0">Demo</a> · <a href="https://devpost.com/software/plateful-order-with-an-ai-assistant-and-pay-with-paypal">Devpost</a></li>
-<li><b>Lineup Oracle</b>: predicts a club’s starting XI before kick-off and explains each pick, for the Microsoft × Premier League “Inside the Game” hackathon. Code picks the team, using a probability-of-start score and a SciPy mixed-integer optimizer, and a multi-agent pipeline on Microsoft Agent Framework, with a model on Microsoft Foundry, reads late team news and writes the explanations. A FastAPI backend and a .NET 10 Razor Pages and HTMX UI run on Azure Container Apps, deployed with Bicep and traced with OpenTelemetry. Built spec-driven: each change started as an OpenSpec proposal, reviewed with Claude Code and implemented with GitHub Copilot <span class="when">(Oct 2026)</span>. <a href="https://github.com/ewyuen/lineup-oracle">Code</a> · <a href="https://www.youtube.com/watch?v=9mntfZu4fcQ">Demo</a></li>
-<li><b>Agentic RAG &amp; Enterprise Knowledge Assistant</b>: answers questions from company docs with a LangGraph ReAct agent, using layout-aware parsing, automated Confluence sync and MCP tool-calling, deployed on GCP Cloud Run. Hybrid search fuses dense vector embeddings with SQLite FTS5 full-text search through Reciprocal Rank Fusion, a DeepEval LLM-as-judge faithfulness scorer gates CI and flags drift in production, and OpenTelemetry and Langfuse trace every answer. The code is in a private repo <span class="when">(2026)</span></li>
-<li><b>Spec-Driven .NET Modernization</b>: a reflection on modernizing a large legacy codebase with AI, formalized into a 10-phase spec-driven (SDD) and behavior-driven (BDD) methodology that moves .NET Framework apps behind Strangler Fig facades to .NET 10 and WinForms clients to WPF, using OpenSpec, Reqnroll and Claude Code. Later work ported the app to several web clients, including React/Next.js, Razor with htmx and Blazor WebAssembly. The code is in a private repo <span class="when">(Aug 2026)</span>. <a href="https://medium.com/@ewyuen1999/modernizing-legacy-net-codebases-with-sdd-and-bdd-b28c97d2cea3">Article</a></li>
-<li><b>Local RAG Knowledge Search</b>: local retrieval search with an MCP server, Kaggle capstone (June 2026). <a href="https://github.com/ewyuen/five-days-ai">Code</a></li>
-</ul>
 
+<article class="card">
+<div class="head"><h3>CareerLens</h3><span class="date">Dec 2026</span></div>
+<p>A governed AI agent for the AWS Builder Center hackathon “Agents, your rules”, built on Amazon Bedrock AgentCore with Amazon Nova 2 Lite, an AgentCore Gateway, AWS Lambda and Amazon S3. A Bedrock Guardrail (prompt-attack filter, PII anonymization, denied topics), least-privilege IAM, one allowed tool and a confirmation step for large lookups keep it within its rules.</p>
+<ul class="chips"><li>Amazon Bedrock AgentCore</li><li>Nova 2 Lite</li><li>Bedrock Guardrails</li><li>AWS Lambda</li><li>S3</li><li>IAM</li></ul>
+<div class="actions"><a href="https://github.com/ewyuen/careerlens">Code →</a></div>
+</article>
+
+<article class="card">
+<div class="head"><h3>Plateful</h3><span class="date">Nov 2026</span></div>
+<p>A restaurant marketplace for the PayPal AI Hackathon, built spec-driven with Claude Code, where each feature was written as a spec before it was coded. An assistant on the Anthropic API recommends dishes from the real menu, checked on the server, and checkout runs on the PayPal Orders API. Built with Django REST Framework, PostgreSQL, React, TypeScript and Vite, run with Docker Compose and Kubernetes, and covered by about 1,400 pytest and Vitest tests.</p>
+<p>Later work, in a private repo with the specs kept in a separate private specs repo, deployed it to AWS EKS with receipt emails through SNS, SQS, a .NET Lambda and SES.</p>
+<ul class="chips"><li>Spec-Driven Development</li><li>Claude Code</li><li>Anthropic API</li><li>PayPal Orders API</li><li>Django REST</li><li>React + TypeScript</li><li>PostgreSQL</li><li>Kubernetes</li><li>AWS EKS</li></ul>
+<div class="actions"><a href="https://github.com/ewyuen/plateful-demo">Code →</a><a href="https://www.youtube.com/watch?v=t6ZOOVI3As0">Demo →</a><a href="https://devpost.com/software/plateful-order-with-an-ai-assistant-and-pay-with-paypal">Devpost →</a></div>
+</article>
+
+<article class="card">
+<div class="head"><h3>Lineup Oracle</h3><span class="date">Oct 2026</span></div>
+<p>Predicts a club’s starting XI before kick-off and explains each pick, for the Microsoft × Premier League “Inside the Game” hackathon. Code picks the team, using a probability-of-start score and a SciPy mixed-integer optimizer, and a multi-agent pipeline on Microsoft Agent Framework, with a model on Microsoft Foundry, reads late team news and writes the explanations. A FastAPI backend and a .NET 10 Razor Pages and HTMX UI run on Azure Container Apps, deployed with Bicep and traced with OpenTelemetry.</p>
+<p>Built spec-driven: each change started as an OpenSpec proposal, reviewed with Claude Code and implemented with GitHub Copilot.</p>
+<ul class="chips"><li>Microsoft Agent Framework</li><li>Microsoft Foundry</li><li>Multi-agent</li><li>SciPy MILP</li><li>FastAPI</li><li>.NET 10</li><li>Azure Container Apps</li><li>OpenSpec</li></ul>
+<div class="actions"><a href="https://github.com/ewyuen/lineup-oracle">Code →</a><a href="https://www.youtube.com/watch?v=9mntfZu4fcQ">Demo →</a></div>
+</article>
+
+<article class="card">
+<div class="head"><h3>Agentic RAG &amp; Enterprise Knowledge Assistant<span class="private">Private repo</span></h3><span class="date">2026</span></div>
+<p>Answers questions from company docs with a LangGraph ReAct agent, using layout-aware parsing, automated Confluence sync and MCP tool-calling, deployed on GCP Cloud Run. Hybrid search fuses dense vector embeddings with SQLite FTS5 full-text search through Reciprocal Rank Fusion, a DeepEval LLM-as-judge faithfulness scorer gates CI and flags drift in production, and OpenTelemetry and Langfuse trace every answer.</p>
+<ul class="chips"><li>LangGraph</li><li>Hybrid search + RRF</li><li>MCP</li><li>DeepEval</li><li>Langfuse</li><li>OpenTelemetry</li><li>GCP Cloud Run</li></ul>
+</article>
+
+<article class="card">
+<div class="head"><h3>Spec-Driven .NET Modernization<span class="private">Private repo</span></h3><span class="date">Aug 2026</span></div>
+<p>A reflection on modernizing a large legacy codebase with AI, formalized into a 10-phase spec-driven (SDD) and behavior-driven (BDD) methodology that moves .NET Framework apps behind Strangler Fig facades to .NET 10 and WinForms clients to WPF, using OpenSpec, Reqnroll and Claude Code. Later work ported the app to several web clients, including React/Next.js, Razor with htmx and Blazor WebAssembly.</p>
+<ul class="chips"><li>SDD + BDD</li><li>OpenSpec</li><li>Reqnroll</li><li>Claude Code</li><li>.NET 10</li><li>WinForms → WPF</li><li>React/Next.js</li><li>Blazor WASM</li></ul>
+<div class="actions"><a href="https://medium.com/@ewyuen1999/modernizing-legacy-net-codebases-with-sdd-and-bdd-b28c97d2cea3">Article →</a></div>
+</article>
+
+<article class="card">
+<div class="head"><h3>Local RAG Knowledge Search</h3><span class="date">June 2026</span></div>
+<p>Local retrieval search with an MCP server, Kaggle capstone.</p>
+<ul class="chips"><li>RAG</li><li>MCP</li></ul>
+<div class="actions"><a href="https://github.com/ewyuen/five-days-ai">Code →</a></div>
+</article>
+</section>
+
+<section id="classes">
 <h2>Classes</h2>
-<ul>
-<li><b>Foundations of Large Language Models and NLP (CIS 057)</b>, Mission College <span class="when">(Fall 2026, in progress)</span>. <a href="https://mission.elumenapp.com/catalog/24-25/course/cis057">Catalog</a></li>
-<li><b>Introduction to Deep Learning (CIS 054)</b>, Mission College <span class="when">(Fall 2025)</span>. <a href="https://mission.elumenapp.com/catalog/24-25/course/cis054">Catalog</a></li>
-<li><b>Introduction to Machine Learning (CIS 053)</b>, Mission College <span class="when">(Spring 2025)</span>. <a href="https://mission.elumenapp.com/catalog/24-25/course/cis053">Catalog</a></li>
-<li><b>5-Day AI Agents Intensive: Vibe Coding</b>, Kaggle and Google <span class="when">(June 2026)</span>. <a href="https://www.kaggle.com/certification/badges/edwardyuen2/108">Badge</a></li>
-<li><b>5-Day AI Agents Intensive (Google ADK)</b>, Kaggle and Google <span class="when">(Nov 2025)</span>. <a href="https://www.kaggle.com/certification/badges/edwardyuen2/105">Badge</a></li>
-<li><b>AWS Certified AI Practitioner (AIF-C01) Cert Prep</b>, LinkedIn Learning <span class="when">(Oct 2025)</span>. <a href="https://www.linkedin.com/learning/certificates/18c714680d5b2d61e727f60a7b2c5aad16e27ac00fd8c378e1062e7a9aef291c/">Certificate</a></li>
-<li><b>Building Agentic RAG with LlamaIndex</b>, DeepLearning.AI <span class="when">(Jan 2026)</span>. <a href="https://www.deeplearning.ai/accomplishments/ce3adb7c-01b5-4802-9563-9f78c023c23a">Certificate</a></li>
-<li><b>LangChain for LLM Application Development</b>, DeepLearning.AI <span class="when">(Dec 2025)</span>. <a href="https://www.deeplearning.ai/accomplishments/043e720d-b869-4d88-84a5-efa36c13214c">Certificate</a></li>
-<li><b>Claude Code: skills, MCP and sub-agents</b>, Anthropic Academy <span class="when">(2026)</span>. <a href="https://verify.skilljar.com/c/8hyet5r5rq5v">Claude Code 101 certificate</a></li>
-</ul>
+<div class="grid">
+<div class="card group"><h3>Mission College</h3><ul class="list">
+<li><span class="name">Foundations of Large Language Models and NLP (CIS 057)<a href="https://mission.elumenapp.com/catalog/24-25/course/cis057">Catalog</a></span><span class="date">Fall 2026 · in progress</span></li>
+<li><span class="name">Introduction to Deep Learning (CIS 054)<a href="https://mission.elumenapp.com/catalog/24-25/course/cis054">Catalog</a></span><span class="date">Fall 2025</span></li>
+<li><span class="name">Introduction to Machine Learning (CIS 053)<a href="https://mission.elumenapp.com/catalog/24-25/course/cis053">Catalog</a></span><span class="date">Spring 2025</span></li>
+</ul></div>
+<div class="card group"><h3>Kaggle and Google</h3><ul class="list">
+<li><span class="name">5-Day AI Agents Intensive: Vibe Coding<a href="https://www.kaggle.com/certification/badges/edwardyuen2/108">Badge</a></span><span class="date">June 2026</span></li>
+<li><span class="name">5-Day AI Agents Intensive (Google ADK)<a href="https://www.kaggle.com/certification/badges/edwardyuen2/105">Badge</a></span><span class="date">Nov 2025</span></li>
+</ul></div>
+<div class="card group"><h3>DeepLearning.AI</h3><ul class="list">
+<li><span class="name">Building Agentic RAG with LlamaIndex<a href="https://www.deeplearning.ai/accomplishments/ce3adb7c-01b5-4802-9563-9f78c023c23a">Certificate</a></span><span class="date">Jan 2026</span></li>
+<li><span class="name">LangChain for LLM Application Development<a href="https://www.deeplearning.ai/accomplishments/043e720d-b869-4d88-84a5-efa36c13214c">Certificate</a></span><span class="date">Dec 2025</span></li>
+</ul></div>
+<div class="card group"><h3>LinkedIn Learning</h3><ul class="list">
+<li><span class="name">AWS Certified AI Practitioner (AIF-C01) Cert Prep<a href="https://www.linkedin.com/learning/certificates/18c714680d5b2d61e727f60a7b2c5aad16e27ac00fd8c378e1062e7a9aef291c/">Certificate</a></span><span class="date">Oct 2025</span></li>
+</ul></div>
+<div class="card group"><h3>Anthropic Academy</h3><ul class="list">
+<li><span class="name">Claude Code: skills, MCP and sub-agents<a href="https://verify.skilljar.com/c/8hyet5r5rq5v">Claude Code 101 certificate</a></span><span class="date">2026</span></li>
+</ul></div>
+</div>
+</section>
 
+<section id="writing">
 <h2>Writing</h2>
-<ul>
-<li><a href="https://medium.com/@ewyuen1999/modernizing-legacy-net-codebases-with-sdd-and-bdd-b28c97d2cea3">Modernizing Legacy .NET Codebases with SDD and BDD</a>, Medium <span class="when">(Aug 2026)</span></li>
-</ul>
+<article class="card">
+<div class="head"><h3><a href="https://medium.com/@ewyuen1999/modernizing-legacy-net-codebases-with-sdd-and-bdd-b28c97d2cea3">Modernizing Legacy .NET Codebases with SDD and BDD</a></h3><span class="date">Aug 2026</span></div>
+<p class="muted" style="margin:0">Medium</p>
+</article>
+</section>
 
+<section id="certifications">
 <h2>Certifications</h2>
-<ul>
-<li><b>AWS Certified Solutions Architect – Associate</b> <span class="when">(Nov 2026)</span>. <a href="https://www.credly.com/badges/edf1f681-aa58-482b-806d-db4f2ae8ad82">Badge</a></li>
-<li><b>AMD ROCm Certified Associate</b> <span class="when">(Nov 2026)</span>. <a href="https://www.credly.com/badges/47f99a53-e36c-468c-bb7c-71eb4dc71483/public_url">Badge</a></li>
-<li><b>Microsoft Specialist: Programming in HTML5 with JavaScript and CSS3</b> <span class="when">(2015)</span>. Certification number: EEDA78-92R417</li>
-<li><b>M101JS: MongoDB for Node.js Developers</b>, MongoDB <span class="when">(2015)</span></li>
-<li><b>Programming Mobile Applications for Android Handheld Systems</b>, Coursera <span class="when">(2014)</span></li>
-<li><b>Sun Certified Programmer for Java 2 Platform 1.4</b> <span class="when">(2004)</span></li>
-</ul>
+<div class="card"><ul class="list">
+<li><span class="name">AWS Certified Solutions Architect – Associate<a href="https://www.credly.com/badges/edf1f681-aa58-482b-806d-db4f2ae8ad82">Badge</a></span><span class="date">Nov 2026</span></li>
+<li><span class="name">AMD ROCm Certified Associate<a href="https://www.credly.com/badges/47f99a53-e36c-468c-bb7c-71eb4dc71483/public_url">Badge</a></span><span class="date">Nov 2026</span></li>
+<li><span class="name">Microsoft Specialist: Programming in HTML5 with JavaScript and CSS3<span class="muted" style="display:block">Certification number: EEDA78-92R417</span></span><span class="date">2015</span></li>
+<li><span class="name">M101JS: MongoDB for Node.js Developers<span class="muted" style="display:block">MongoDB</span></span><span class="date">2015</span></li>
+<li><span class="name">Programming Mobile Applications for Android Handheld Systems<span class="muted" style="display:block">Coursera</span></span><span class="date">2014</span></li>
+<li><span class="name">Sun Certified Programmer for Java 2 Platform 1.4</span><span class="date">2004</span></li>
+</ul></div>
+</section>
 
+<section id="education">
 <h2>Education</h2>
-<ul>
-<li><b>B.S., Computer Science</b>, San Jose State University</li>
-</ul>
+<div class="card"><h3 style="font-size:17px">B.S., Computer Science</h3><p class="muted" style="margin:4px 0 0">San Jose State University</p></div>
+</section>
 
 <footer>Last updated December 2026</footer>
 </main>
