@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edward Yuen, Tech-Lead / Architect / AI-Practitioner</title>
+<style>
+/* VOICE  a one-page resume: plain, factual, nothing to decorate
+   IDEA   a simple list of works with links, the way a resume reads
+   PICTURE none: the list itself is the page
+   COLOUR black text on white (light grey on near black in dark mode), links underlined
+   TYPE   system sans for everything, bold only for item names
+   LAYOUT one narrow column: name and links, then Projects, Classes, Certifications, Writing */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#e8e8e8);--soft:light-dark(#555555,#a8a8a8);--rule:light-dark(#dddddd,#333333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 56px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:18px;margin:32px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+p{margin:0 0 8px}
+.sub{color:var(--soft)}
+ul{margin:0;padding-left:20px}
+li{margin:6px 0}
+a{color:inherit}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.when{color:var(--soft)}
+.todo{color:var(--soft);font-style:italic}
+footer{margin-top:40px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Edward Yuen</h1>
+<p class="sub">Tech-Lead / Architect / AI-Practitioner. An experienced tech lead and software architect with 20+ years in enterprise software and medical instrumentation, now applying AI in practice. This page covers my AI engineering work since early 2025: LLM, RAG and AI agent systems, built with deep expertise in Spec-Driven Development (SDD) that drives AI coding agents from legacy modernization to new builds.</p>
+<p><a href="https://www.linkedin.com/in/edwardyuen">LinkedIn</a> · <a href="https://github.com/ewyuen">GitHub</a> · <a href="https://medium.com/@ewyuen1999">Medium</a></p>
+
+<h2>Projects</h2>
+<ul>
+<li><b>CareerLens</b>: a governed AI agent for the AWS Builder Center hackathon "Agents, your rules", built on Amazon Bedrock AgentCore with Amazon Nova 2 Lite, an AgentCore Gateway, AWS Lambda and Amazon S3. A Bedrock Guardrail (prompt-attack filter, PII anonymization, denied topics), least-privilege IAM, one allowed tool and a confirmation step for large lookups keep it within its rules <span class="when">(Dec 2026)</span>. <a href="https://github.com/ewyuen/careerlens">Code</a></li>
+<li><b>Plateful</b>: a restaurant marketplace for the PayPal AI Hackathon, built spec-driven with Claude Code, where each feature was written as a spec before it was coded. An assistant on the Anthropic API recommends dishes from the real menu, checked on the server, and checkout runs on the PayPal Orders API. Built with Django REST Framework, PostgreSQL, React, TypeScript and Vite, run with Docker Compose and Kubernetes, and covered by about 1,400 pytest and Vitest tests. Later work, in a private repo with the specs kept in a separate private specs repo, deployed it to AWS EKS with receipt emails through SNS, SQS, a .NET Lambda and SES <span class="when">(Nov 2026)</span>. <a href="https://github.com/ewyuen/plateful-demo">Code</a> · <a href="https://www.youtube.com/watch?v=t6ZOOVI3As0">Demo</a> · <a href="https://devpost.com/software/plateful-order-with-an-ai-assistant-and-pay-with-paypal">Devpost</a></li>
+<li><b>Lineup Oracle</b>: predicts a club’s starting XI before kick-off and explains each pick, for the Microsoft × Premier League “Inside the Game” hackathon. Code picks the team, using a probability-of-start score and a SciPy mixed-integer optimizer, and a multi-agent pipeline on Microsoft Agent Framework, with a model on Microsoft Foundry, reads late team news and writes the explanations. A FastAPI backend and a .NET 10 Razor Pages and HTMX UI run on Azure Container Apps, deployed with Bicep and traced with OpenTelemetry. Built spec-driven: each change started as an OpenSpec proposal, reviewed with Claude Code and implemented with GitHub Copilot <span class="when">(Oct 2026)</span>. <a href="https://github.com/ewyuen/lineup-oracle">Code</a> · <a href="https://www.youtube.com/watch?v=9mntfZu4fcQ">Demo</a></li>
+<li><b>Agentic RAG &amp; Enterprise Knowledge Assistant</b>: answers questions from company docs with a LangGraph ReAct agent, using layout-aware parsing, automated Confluence sync and MCP tool-calling, deployed on GCP Cloud Run. Hybrid search fuses dense vector embeddings with SQLite FTS5 full-text search through Reciprocal Rank Fusion, a DeepEval LLM-as-judge faithfulness scorer gates CI and flags drift in production, and OpenTelemetry and Langfuse trace every answer. The code is in a private repo <span class="when">(2026)</span></li>
+<li><b>Spec-Driven .NET Modernization</b>: a reflection on modernizing a large legacy codebase with AI, formalized into a 10-phase spec-driven (SDD) and behavior-driven (BDD) methodology that moves .NET Framework apps behind Strangler Fig facades to .NET 10 and WinForms clients to WPF, using OpenSpec, Reqnroll and Claude Code. Later work ported the app to several web clients, including React/Next.js, Razor with htmx and Blazor WebAssembly. The code is in a private repo <span class="when">(Aug 2026)</span>. <a href="https://medium.com/@ewyuen1999/modernizing-legacy-net-codebases-with-sdd-and-bdd-b28c97d2cea3">Article</a></li>
+<li><b>Local RAG Knowledge Search</b>: local retrieval search with an MCP server, Kaggle capstone (June 2026). <a href="https://github.com/ewyuen/five-days-ai">Code</a></li>
+</ul>
+
+<h2>Classes</h2>
+<ul>
+<li><b>Foundations of Large Language Models and NLP (CIS 057)</b>, Mission College <span class="when">(Fall 2026, in progress)</span>. <a href="https://mission.elumenapp.com/catalog/24-25/course/cis057">Catalog</a></li>
+<li><b>Introduction to Deep Learning (CIS 054)</b>, Mission College <span class="when">(Fall 2025)</span>. <a href="https://mission.elumenapp.com/catalog/24-25/course/cis054">Catalog</a></li>
+<li><b>Introduction to Machine Learning (CIS 053)</b>, Mission College <span class="when">(Spring 2025)</span>. <a href="https://mission.elumenapp.com/catalog/24-25/course/cis053">Catalog</a></li>
+<li><b>5-Day AI Agents Intensive: Vibe Coding</b>, Kaggle and Google <span class="when">(June 2026)</span>. <a href="https://www.kaggle.com/certification/badges/edwardyuen2/108">Badge</a></li>
+<li><b>5-Day AI Agents Intensive (Google ADK)</b>, Kaggle and Google <span class="when">(Nov 2025)</span>. <a href="https://www.kaggle.com/certification/badges/edwardyuen2/105">Badge</a></li>
+<li><b>AWS Certified AI Practitioner (AIF-C01) Cert Prep</b>, LinkedIn Learning <span class="when">(Oct 2025)</span>. <a href="https://www.linkedin.com/learning/certificates/18c714680d5b2d61e727f60a7b2c5aad16e27ac00fd8c378e1062e7a9aef291c/">Certificate</a></li>
+<li><b>Building Agentic RAG with LlamaIndex</b>, DeepLearning.AI <span class="when">(Jan 2026)</span>. <a href="https://www.deeplearning.ai/accomplishments/ce3adb7c-01b5-4802-9563-9f78c023c23a">Certificate</a></li>
+<li><b>LangChain for LLM Application Development</b>, DeepLearning.AI <span class="when">(Dec 2025)</span>. <a href="https://www.deeplearning.ai/accomplishments/043e720d-b869-4d88-84a5-efa36c13214c">Certificate</a></li>
+<li><b>Claude Code: skills, MCP and sub-agents</b>, Anthropic Academy <span class="when">(2026)</span>. <a href="https://verify.skilljar.com/c/8hyet5r5rq5v">Claude Code 101 certificate</a></li>
+</ul>
+
+<h2>Writing</h2>
+<ul>
+<li><a href="https://medium.com/@ewyuen1999/modernizing-legacy-net-codebases-with-sdd-and-bdd-b28c97d2cea3">Modernizing Legacy .NET Codebases with SDD and BDD</a>, Medium <span class="when">(Aug 2026)</span></li>
+</ul>
+
+<h2>Certifications</h2>
+<ul>
+<li><b>AWS Certified Solutions Architect – Associate</b> <span class="when">(Nov 2026)</span>. <a href="https://www.credly.com/badges/edf1f681-aa58-482b-806d-db4f2ae8ad82">Badge</a></li>
+<li><b>AMD ROCm Certified Associate</b> <span class="when">(Nov 2026)</span>. <a href="https://www.credly.com/badges/47f99a53-e36c-468c-bb7c-71eb4dc71483/public_url">Badge</a></li>
+<li><b>Microsoft Specialist: Programming in HTML5 with JavaScript and CSS3</b> <span class="when">(2015)</span>. Certification number: EEDA78-92R417</li>
+<li><b>M101JS: MongoDB for Node.js Developers</b>, MongoDB <span class="when">(2015)</span></li>
+<li><b>Programming Mobile Applications for Android Handheld Systems</b>, Coursera <span class="when">(2014)</span></li>
+<li><b>Sun Certified Programmer for Java 2 Platform 1.4</b> <span class="when">(2004)</span></li>
+</ul>
+
+<h2>Education</h2>
+<ul>
+<li><b>B.S., Computer Science</b>, San Jose State University</li>
+</ul>
+
+<footer>Last updated December 2026</footer>
+</main>
+</body>
+</html>
